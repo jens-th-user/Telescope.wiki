@@ -1,5 +1,5 @@
 ## Software function description
-The description is divided in a Server or Remote Control part implemented by Node-RED and in a Main Control application part implemented in C++. Both parts are deployed on a Raspberry PI 3B+ Controller board as shown above.
+The description is divided in a Server or Remote Control part implemented by Node-RED and in a Main Control application part implemented in C++. Both parts are deployed on a Raspberry PI 3B+ Controller board as shown in Readme.
 ### Remote Control application
 Node-RED is a programming tool for wiring together hardware devices, APIs and online services in new and interesting ways.
 It provides a browser-based editor that makes it easy to wire together flows using the wide range of nodes in the palette that can be deployed to its runtime in a single-click.
@@ -27,7 +27,7 @@ else
 return msg;
 ```
 ##### Init nodes
-The Init nodes initialize connected nodes with a certain value or string shown on "Init resolution" node:  
+The Init nodes initialize connected nodes with a certain value or string shown on "Init resolution" node as an example:  
 ```java
 if (msg.payload=="Connected")
 {
