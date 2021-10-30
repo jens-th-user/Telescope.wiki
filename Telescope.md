@@ -6,7 +6,7 @@ It provides a browser-based editor that makes it easy to wire together flows usi
 #### Node-RED flow overview
 The following overview shows all nodes and their connections for the Remote Control application  
 
-[[https://github.com/jens-th-user/Telescope/Images/NodeRedOverview.jpg|alt=Node Red Overview]] 
+[[https://github.com/jens-th-user/Telescope/blob/main/Images/NodeRedOverview.jpg|alt=Node Red Overview]] 
 
 #### Major flow nodes
 Followed the nodes using a code block  
