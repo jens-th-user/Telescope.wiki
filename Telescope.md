@@ -49,6 +49,19 @@ msg.payload = msg.topic + "=" + msg.payload + ";";
 return msg;
 ```
 ### Main Control application
+#### Slewing commands
+The following commands allow you to slew (move) the telescope at variable rates.
+For variable rates, multiply the desired rate by 4 and then separate it into a high and low byte. For example if the
+desired tracking rate is 150 arcseconds/second, then:  
+* trackRateHigh = (150 * 4) \ 256 = 2, and  
+* trackRateLow = (150 * 4) mod 256 = 88 
+
+| Function | Command | Response | 
+| --- | --- | --- | 
+| Variable rate Azm (or RA) slew in positive direction | 'P', 3, 16, 6, trackRateHigh, trackRateLow, 0, 0 | '#' |
+| Variable rate Azm (or RA) slew in negative direction | 'P', 3, 16, 7, trackRateHigh, trackRateLow, 0, 0 | '#' |
+| Variable rate Alt (or Dec) slew in positive direction | 'P', 3, 17, 6, trackRateHigh, trackRateLow, 0, 0 | '#' | 
+| Variable rate Alt (or Dec) slew in negative direction | 'P', 3, 17, 7, trackRateHigh, trackRateLow, 0, 0 | '#' |
 #### Tracking
 #### Object Control
 #### Focus
