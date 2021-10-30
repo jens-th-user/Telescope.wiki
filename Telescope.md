@@ -65,13 +65,8 @@ desired tracking rate is 150 arcseconds/second, then:
 #### Tracking
 #### Object Control
 #### Focus
-gsdssf  
-![f1]  
-sfdsfsfsdfs  
-![f2]  
-fsdsdfsfs  
-[f1]: https://chart.apis.google.com/chart?cht=tx&chl=m=\frac{m_0}{\sqrt{1-{\frac{v^2}{c^2}}}}  
-[f2]: https://chart.apis.google.com/chart?cht=tx&chl=E_k=mc^2-m_0c^2  
+<img src="https://render.githubusercontent.com/render/math?math=\Delta f(x,y) = \frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}">
+
 1. Manual focus
 2. Autofocus
 
