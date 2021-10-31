@@ -84,5 +84,5 @@ The last line of code implements a PT1-Filter to block higher frequencies so tha
 1. Manual focus  
 With the Node-RED buttons of Focus tab the focus can be adjusted manually.
 2. Autofocus  
-The Autofocus function finds the maximum squared sigma value automatically. Here the algorithm scans the Camera stream by rotating Focus motor in one direction until maximum squared sigma value reached and the rotates back to maximum value. An example image is shown below:
+The Autofocus function finds the maximum squared sigma value automatically. Here the algorithm scans the Camera stream by rotating Focus motor in one direction until maximum squared sigma value has been exceeded and the rotates back to maximum value.
 
