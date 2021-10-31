@@ -63,7 +63,49 @@ desired tracking rate is 150 arcseconds/second, then:
 | Variable rate Alt (or Dec) slew in positive direction | 'P', 3, 17, 6, trackRateHigh, trackRateLow, 0, 0 | '#' | 
 | Variable rate Alt (or Dec) slew in negative direction | 'P', 3, 17, 7, trackRateHigh, trackRateLow, 0, 0 | '#' |
 #### Tracking
+OpenCV offers different Tracker implementations. Here KCF (Kernelized Correlation Filters) Tracker will be used. 
+The Tracker needs to be initialized once with the ROI (Region Of Interest) and then has to be called cyclicly as long as ROI is within the camera window.
+```C++
+if( initTracker == true )
+{
+    cout << "Initialize Tracker" << endl;
+    tracker->init( imagetrack, roi );
+    runTracker = true;
+    initTracker = false;
+    roipt.x = ((int)roi.width >> 1) + roi.x;
+    roipt.y = ((int)roi.width >> 1) + roi.y; 
+}
+if( runTracker == true )
+{
+    if( ((roi.x > 20) && ((roi.x + roi.width) < (camProps.widthVideo - 20))) &&
+        ((roi.y > 20) && ((roi.y + roi.height) < (camProps.heightVideo - 20))) )
+    {
+        tracker->update( imagetrack, roi );
+        roipt.x = ((int)roi.width >> 1) + roi.x;
+        roipt.y = ((int)roi.width >> 1) + roi.y;
+    }
+}
+```
 #### Object Control
+To centralize the object in mid of camera the Telescope will be slewed by a PID controller. The implementation will be shown below:
+```C++
+Point2d uDiff = inPosArc - ctrlPos;
+
+Point2d uKp = Kp * uDiff;
+Point2d uKi = (Ti * uDiff)+uKiOld;
+// uKi limitation has been hidden here
+
+for( int i=0; i<7; i++ )
+{
+    deltaInPos[7-i] = deltaInPos[6-i];
+}
+deltaInPos[0] = inPosArc;
+Point2d uKd = Td * (deltaInPos[0]-deltaInPos[7]); 
+    
+Point2d uPID = uKp + uKi + uKd;
+```
+First the difference between camera mid and the object position will be calculated. After that a P-value and an I-value will be calculated. The D-value is a kind of object speed calculation to adapt the PID controller in a way that center will happen very smooth.
+
 #### Focus
 The Focus function is implemented by using Laplace Operator to detect edges (second derivation) in Image. Followed by calculation of standard deviation to get the variance of edges in Image. A black Image e.g. has no edges and thus no or low variance of values after Laplacian processing. So the higher the variance the sharper the object in Image. The code is shown below: 
 ```C++
