@@ -65,8 +65,24 @@ desired tracking rate is 150 arcseconds/second, then:
 #### Tracking
 #### Object Control
 #### Focus
-<img src="http://chart.apis.google.com/chart?cht=tx&chl=\Delta f(x,y) = \frac{\partial^2 f}{\partial x^2}\pm\frac{\partial^2 f}{\partial y^2}">
+The Focus function is implemented by using Laplace Operator to detect edges (second derivation) in Image. Followed by calculation of standard deviation to get the variance of edges in Image. A black Image e.g. has no edges and thus no or low variance of values after Laplacian processing. So the higher the variance the sharper the object in Image. The code is shown below: 
+```C++
+Mat dst;
+cvtColor(imageout(roi), imagefocus, CV_RGB2GRAY);
+    
+Laplacian(imagefocus, dst, CV_64F);
 
-1. Manual focus
-2. Autofocus
+Scalar mu, sigma;
+meanStdDev(dst, mu, sigma);
+
+double meanFocusLoc = sigma.val[0] * sigma.val[0];
+    
+meanFocus = meanFocus + (0.3 * (meanFocusLoc - meanFocus)); 
+```
+The last line of code implements a PT1-Filter to block higher frequencies so that Autofocus function can detect maximum squared sigma
+
+1. Manual focus  
+With the Node-RED buttons of Focus tab the focus can be adjusted manually.
+2. Autofocus  
+The Autofocus function finds the maximum squared sigma value automatically. Here the algorithm scans the Camera stream by rotating Focus motor in one direction until maximum squared sigma value reached and the rotates back to maximum value. An example image is shown below:
 
