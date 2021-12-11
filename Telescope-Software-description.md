@@ -126,5 +126,41 @@ The last line of code implements a PT1-Filter to block higher frequencies so tha
 1. Manual focus  
 With the Node-RED buttons of Focus tab the focus can be adjusted manually.
 2. Autofocus  
-The Autofocus function finds the maximum squared sigma value automatically. Here the algorithm scans the Camera stream by rotating Focus motor in one direction until maximum squared sigma value has been exceeded and the rotates back to maximum value.
+The Autofocus function finds the maximum squared sigma value automatically. Here the algorithm scans the Camera stream by rotating Focus motor in one direction until maximum squared sigma value has been exceeded and the rotates back to maximum value.  
 
+#### Camera Stream
+To send Webcam stream captured by OpenCV to handheld devices like smartphones over TCP following implementation will be used:  
+
+```C++
+void Camera::initStreamMjpeg()
+{
+   writeMjpegHeader = string("HTTP/1.0 200 OK\r\n")
+               + "Server: robot\r\n"
+               + "Connection: close\r\n" 
+               + "Max-Age: 0\r\n" 
+               + "Expires: 0\r\n"
+               + "Cache-Control: no-cache, private\r\n" 
+               + "Pragma: no-cache\r\n" 
+               + "Content-Type: multipart/x-mixed-replace; " 
+               + "boundary=--BoundaryString\r\n\r\n";
+       
+   stream->sendData(&writeMjpegHeader); 
+}
+
+void Camera::processStreamMjpeg( Mat image )
+{
+    vector<uchar> buf;
+    imencode(".jpg", image, buf, vector<int>());
+    string imagebuffer(buf.begin(), buf.end());
+
+    writeMjpegContent = string("--BoundaryString\r\n") 
+                      + "Content-type: image/jpg\r\n" 
+                      + "Content-Length: " 
+                      + to_string(imagebuffer.length())
+                      + "\r\n\r\n"
+                      + imagebuffer
+                      + "\r\n\r\n";
+    stream->sendData(&writeMjpegContent); 
+}
+```
+First function initializes the streaming service and the process function takes the image captured by OpenCV, converts it and sends it over TCP (stream variable).  
