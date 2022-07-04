@@ -92,8 +92,15 @@ To centralize the object in mid of camera the Telescope will be slewed by a PID 
 Point2d uDiff = inPosArc - ctrlPos;
 
 Point2d uKp = Kp * uDiff;
-Point2d uKi = (Ti * uDiff)+uKiOld;
-// uKi limitation has been hidden here
+   
+double dtSum = dt;
+for( int i=0; i<7; i++ )
+{
+    dtPos[7-i] = dtPos[6-i];
+    dtSum += dtPos[6-i];
+}
+dtPos[0] = dt;
+Td = ((double)1.0) / dtSum;
 
 for( int i=0; i<7; i++ )
 {
@@ -102,7 +109,7 @@ for( int i=0; i<7; i++ )
 deltaInPos[0] = inPosArc;
 Point2d uKd = Td * (deltaInPos[0]-deltaInPos[7]); 
     
-Point2d uPID = uKp + uKi + uKd;
+Point2d uPID = uKp + uKd;
 ```
 First the difference between camera mid and the object position will be calculated. After that a P-value and an I-value will be calculated. The D-value is a kind of object speed calculation to adapt the PID controller in a way that center will happen very smooth.
 
