@@ -87,7 +87,7 @@ if( runTracker == true )
 }
 ```
 #### Object Control
-To centralize the object in mid of camera the Telescope will be slewed by a PID controller. The implementation will be shown below:
+To centralize the object in mid of camera the Telescope will be slewed by a PD controller. The implementation will be shown below:
 ```C++
 Point2d uDiff = inPosArc - ctrlPos;
 
@@ -111,7 +111,7 @@ Point2d uKd = Td * (deltaInPos[0]-deltaInPos[7]);
     
 Point2d uPID = uKp + uKd;
 ```
-First the difference between camera mid and the object position will be calculated. After that a P-value and an I-value will be calculated. The D-value is a kind of object speed calculation to adapt the PID controller in a way that center will happen very smooth.
+First the difference between camera mid and the object position will be calculated. After that a P-value will be calculated. The D-value is a kind of object speed calculation to adapt the PD controller in a way that center will happen very smooth.
 
 #### Focus
 The Focus function is implemented by using Laplace Operator to detect edges (second derivation) in Image. Followed by calculation of standard deviation to get the variance of edges in Image. A black Image e.g. has no edges and thus no or low variance of values after Laplacian processing. So the higher the variance the sharper the object in Image. The code is shown below: 
